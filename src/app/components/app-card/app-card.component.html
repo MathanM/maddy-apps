@@ -1,0 +1,32 @@
+<div class="app-card">
+  <div class="app-icon-container">
+    @if (app.iconUrl) {
+      <img [src]="app.iconUrl" [alt]="app.title + ' icon'" class="app-icon" />
+    } @else {
+      <div class="app-icon-placeholder">
+        <span>{{ app.title.charAt(0) }}</span>
+      </div>
+    }
+  </div>
+  <div class="app-content">
+    <h2 class="app-title">{{ app.title }}</h2>
+    <p class="app-description">{{ app.description }}</p>
+    <div class="app-actions">
+      @if (app.appStoreUrl) {
+        <app-button
+          text="Download from Appstore"
+          [href]="app.appStoreUrl"
+          variant="primary"
+        />
+      }
+      @if (app.playStoreUrl) {
+        <app-button
+          text="Download from Playstore"
+          [href]="app.playStoreUrl"
+          variant="primary"
+        />
+      }
+    </div>
+  </div>
+</div>
+
